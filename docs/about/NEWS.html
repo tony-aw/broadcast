@@ -187,7 +187,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#broadcast-0.2.0-under-development" id="toc-broadcast-0.2.0-under-development" class="nav-link active" data-scroll-target="#broadcast-0.2.0-under-development">broadcast 0.2.0 (Under Development)</a></li>
+  <li><a href="#broadcast-0.2.0.1" id="toc-broadcast-0.2.0.1" class="nav-link active" data-scroll-target="#broadcast-0.2.0.1">broadcast 0.2.0.1</a></li>
+  <li><a href="#broadcast-0.2.0" id="toc-broadcast-0.2.0" class="nav-link" data-scroll-target="#broadcast-0.2.0">broadcast 0.2.0</a></li>
   <li><a href="#broadcast-0.1.9.8" id="toc-broadcast-0.1.9.8" class="nav-link" data-scroll-target="#broadcast-0.1.9.8">broadcast 0.1.9.8</a></li>
   <li><a href="#broadcast-0.1.9.6" id="toc-broadcast-0.1.9.6" class="nav-link" data-scroll-target="#broadcast-0.1.9.6">broadcast 0.1.9.6</a></li>
   <li><a href="#broadcast-0.1.9.5" id="toc-broadcast-0.1.9.5" class="nav-link" data-scroll-target="#broadcast-0.1.9.5">broadcast 0.1.9.5</a></li>
@@ -230,25 +231,33 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="broadcast-0.2.0-under-development" class="level1">
-<h1>broadcast 0.2.0 (Under Development)</h1>
+<section id="broadcast-0.2.0.1" class="level1">
+<h1>broadcast 0.2.0.1</h1>
+<ul>
+<li>Replaced the use of <code>std::array</code> with ‘C’ arrays to fix CRAN error on MacOS.</li>
+<li>Explicitly declared all (implicitly) used <code>std</code> ‘C++’ libraries, in case some other OS doesn’t automatically pull it in.</li>
+</ul>
+<p><br></p>
+</section>
+<section id="broadcast-0.2.0" class="level1">
+<h1>broadcast 0.2.0</h1>
 <p>This update primarily deals with 2 things:<br>
 general performance improvement, and improvement in integer operations.</p>
 <p><strong>Major Changes:</strong></p>
 <ul>
 <li>General performance improvement in all broadcasted binary operations.</li>
 <li>The <code>%orientbc&lt;-%</code> operator no longer automatically makes the left-hand side object a <code>broadcaster</code>.</li>
-<li>The <a href="..\man/NA.qmd">bc.i()</a> method now strictly only supports the integer operators (“%%”, “%/%”, “gcd”), and rounded relational operators.</li>
-<li>The <a href="..\man/NA.qmd">bc.i()</a> method now rounds the input instead of using (a nudged form of) truncation.</li>
-<li>Now only string distances that are true metrics are supported in <a href="..\man/NA.qmd">bc.str()</a>, therefore the “lcss” operator has been removed.</li>
+<li>The <a href="../man/bc.i.html">bc.i()</a> method now strictly only supports the integer operators (“%%”, “%/%”, “gcd”), and rounded relational operators.</li>
+<li>The <a href="../man/bc.i.html">bc.i()</a> method now rounds the input instead of using (a nudged form of) truncation.</li>
+<li>Now only string distances that are true metrics are supported in <a href="../man/bc.str.html">bc.str()</a>, therefore the “lcss” operator has been removed.</li>
 <li>Removed the somewhat out-of-place <code>bc_strrep()</code> function.</li>
-<li>Added the <a href="..\man/NA.qmd">round2int53()</a> function.</li>
+<li>Added the <a href="../man/bc.i.html">round2int53()</a> function.</li>
 </ul>
 <p><strong>Minor Changes:</strong></p>
 <ul>
-<li>If both sides are 32 bit integers, the <a href="..\man/NA.qmd">bc.i()</a> method will return 32 bit integers for operators:<br>
+<li>If both sides are 32 bit integers, the <a href="../man/bc.i.html">bc.i()</a> method will return 32 bit integers for operators:<br>
 “%%”, “%/%”, “gcd”.</li>
-<li>If both sides are 32 bit integers, the <a href="..\man/NA.qmd">bc.d()</a> method will return 32 bit integers for operators:<br>
+<li>If both sides are 32 bit integers, the <a href="../man/bc.d.html">bc.d()</a> method will return 32 bit integers for operators:<br>
 “+, -, pmin”, “pmax”.</li>
 <li>Slightly relaxed the behaviour for <code>NA</code>s/<code>NaN</code>s for the <code>*</code> and <code>/</code> operators involving complex numbers.</li>
 <li>Fixed a few minor spelling errors in the documentation.</li>
@@ -269,9 +278,9 @@ sometimes a faster branch-less “OR” will be used instead of short-circuited 
 <li>Change in how <code>NA</code>s/<code>NaN</code>s are checked for decimal arrays in all operations:<br>
 <code>std::isnan()</code> is now used instead of <code>R_isnancpp()</code><br>
 (benchmarks have shown <code>std::isnan()</code> to be faster).</li>
-<li>the “gcd” operator in <a href="..\man/NA.qmd">bc.i()</a> now uses a non-recursive modulo based Euclidean algorithm.</li>
+<li>the “gcd” operator in <a href="../man/bc.i.html">bc.i()</a> now uses a non-recursive modulo based Euclidean algorithm.</li>
 <li>Complex multiplication and division are now performed via <code>std::complex</code>.</li>
-<li>The decimal or int53 specific relational operators now share the same ‘C++’ code for 32bit integers.</li>
+<li>The decimal and int53 specific relational operators now share the same ‘C++’ code for 32bit integer input.</li>
 <li>Less to no coercion between numeric types is performed for regular relational operators.</li>
 </ul>
 <p><br></p>

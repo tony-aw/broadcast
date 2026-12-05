@@ -1,9 +1,21 @@
 
 Hi reviewer(s) of CRAN.
-I saw there was an issue on the MacOS for 'broadcast', related to a missing header for `std::array`.
-This version, `0.2.0.1`, should hopefully fix that.
-I should note the previous `0.2.0` version already passed all tests on GitHub, including using 'rhub', so not sure how to check the error on my own machine.
+This version, `0.2.0.1`, (should) fix the Installation ERRORs for the 3 Mac OS.
+
+## Environments I have already tested:
+
+ * Local 'R'
+ * Github actions "R-CMD-check-overkill": `macos-latest (release)`, `macos-latest (olrdel)`,` windows-latest (release)`, `ubuntu-latest (release)`.
+ * Windows devel provided by CRAN (version 0.2.0)
+ 
+Note: CRAN Mac-Builder was unavailable at the time of submission, and has been unavailable for the past week.
+
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes
+
+
+Thank you for your time and voluntary effort!
+ 
+
